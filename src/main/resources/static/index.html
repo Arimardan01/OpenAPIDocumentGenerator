@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TCS BaNCS | OpenAPI Document Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    
+    <style>
+        /* TCS BaNCS Minimalist Enterprise Configuration UI */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+
+        /* Header Redesign */
+        .bancs-header {
+            background-color: #ffffff;
+            border-bottom: 2px solid #e1e8ed;
+            padding: 20px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            letter-spacing: -0.5px;
+        }
+
+        .sub-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .main-container {
+            max-width: 950px;
+            padding-top: 40px;
+        }
+
+        /* Typography Page Titles */
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a252f;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .intro-description {
+            font-size: 15px;
+            color: #5d6d7e;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* Minimalist Structural Cards */
+        .card {
+            border: 1px solid #e1e8ed;
+            border-radius: 4px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .card-header {
+            background-color: #f7f9fa;
+            border-bottom: 1px solid #e1e8ed;
+            font-weight: 600;
+            font-size: 13px;
+            color: #34495e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 20px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-description {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        /* Stark Form Controls */
+        .form-control, .custom-select {
+            border: 1px solid #d1d9e2;
+            border-radius: 3px;
+            font-size: 14px;
+            padding: 10px 14px;
+            background-color: #ffffff;
+            transition: all 0.2s;
+            height: auto;
+        }
+
+        .form-control:focus, .custom-select:focus {
+            border-color: #95a5a6;
+            box-shadow: 0 0 0 3px rgba(149, 165, 166, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            resize: vertical;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #2c3e50;
+        }
+        
+        .form-check-label {
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 0px;
+            cursor: pointer;
+        }
+
+        .suggestion {
+            font-size: 11px;
+            color: #95a5a6;
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* Functional Buttons */
+        .btn-primary {
+            background-color: #2c3e50;
+            border: 1px solid #2c3e50;
+            color: #ffffff;
+            border-radius: 3px;
+            font-weight: 600;
+            padding: 10px 16px;
+            font-size: 14px;
+            box-shadow: none;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #1a252f;
+            border-color: #1a252f;
+        }
+
+        .btn-success {
+            background-color: #ffffff;
+            color: #2c3e50;
+            border: 1px solid #d1d9e2;
+            border-radius: 3px;
+            font-weight: 600;
+            padding: 10px 16px;
+            margin-top: 15px;
+            width: 100%;
+            font-size: 14px;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-success:hover {
+            background-color: #f8f9fa;
+            border-color: #95a5a6;
+            color: #1a252f;
+        }
+
+        /* Configuration section tweaking */
+        .configuration-section .card-body {
+            padding: 15px 20px;
+        }
+        .configuration-section h6 {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        /* Feedback Tickers */
+        .status-box {
+            margin-top: 15px;
+        }
+
+        .progress-message {
+            color: #2c3e50;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            border: 1px dashed #d1d9e2;
+            padding: 12px;
+            border-radius: 3px;
+            background-color: #f7f9fa;
+        }
+
+        .spinner-border {
+            margin-right: 12px;
+            color: #7f8c8d;
+        }
+
+        .error-message {
+            color: #c0392b;
+            font-size: 13px;
+            border-left: 3px solid #c0392b;
+            padding: 8px 12px;
+            background: #fdf2f2;
+            font-weight: 500;
+        }
+
+        footer {
+            border-top: 1px solid #e1e8ed;
+            padding-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Professional TCS BaNCS Minimal Header -->
+    <header class="bancs-header">
+        <div class="container header-container">
+            <div class="brand">
+                <span class="logo-text">TCS BaNCS</span>
+                <span class="sub-title ml-3">Service Documentation</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-container">
+        <!-- Contextual Description -->
+        <h1 class="page-title">OpenAPI Document Generator</h1>
+        <p class="intro-description">
+            Generate standardized, print-ready PDF documentation directly from your OpenAPI 3.0 or Swagger 2.0 specifications. 
+            This utility strictly conforms to internal TCS BaNCS formatting guidelines, ensuring all definitions, paths, and security schemas are beautifully rendered.
+        </p>
+
+        <!-- Tool Selection Section -->
+        <div class="row align-items-stretch mt-5">
+            
+            <!-- URL Form Card -->
+            <div class="col-md-6 mb-4 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header">
+                        Option 1: Remote URL
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <p class="card-description">Provide a direct, publicly accessible link to your raw JSON specification file.</p>
+                        
+                        <form id="urlForm" onsubmit="onUrlSubmit(event)" class="d-flex flex-column flex-grow-1">
+                            <div class="form-group flex-grow-1">
+                                <label for="urlInput">Specification URL</label>
+                                <input type="url" name="url" id="urlInput" class="form-control" placeholder="https://api.example.com/v3/api-docs" required>
+                                <small class="suggestion">Typically ends in /swagger.json or /openapi.json</small>
+                            </div>
+                            
+                            <div class="form-check mt-auto">
+                                <input class="form-check-input" type="checkbox" id="openApi1" checked>
+                                <label class="form-check-label" for="openApi1">
+                                    OpenAPI 3.0 Specification
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" id="urlSubmitBtn">Generate from URL</button>
+                        </form>
+                        
+                        <!-- Status Elements -->
+                        <div class="status-box">
+                            <div id="urlProgress" class="progress-message" style="display:none;">
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                Processing JSON structure...
+                            </div>
+                            <div id="urlError" class="error-message" style="display:none;"></div>
+                            <a id="urlDownload" class="btn btn-success" style="display:none;" download>Download PDF Result</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spec Form Card -->
+            <div class="col-md-6 mb-4 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header">
+                        Option 2: Raw Payload
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <p class="card-description">Directly paste your raw Swagger or OpenAPI JSON text snippet.</p>
+                        
+                        <form id="specForm" onsubmit="onSpecSubmit(event)" class="d-flex flex-column flex-grow-1">
+                            <div class="form-group flex-grow-1">
+                                <label for="specInput">JSON Payload</label>
+                                <textarea name="spec" id="specInput" class="form-control" placeholder='{&#10;  "openapi": "3.0.0",&#10;  "info": { ... }&#10;}' required></textarea>
+                            </div>
+                            
+                            <div class="form-check mt-auto">
+                                <input class="form-check-input" type="checkbox" id="openApi2" checked>
+                                <label class="form-check-label" for="openApi2">
+                                    OpenAPI 3.0 Specification
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" id="specSubmitBtn">Generate from JSON</button>
+                        </form>
+
+                        <!-- Status Elements -->
+                        <div class="status-box">
+                            <div id="specProgress" class="progress-message" style="display:none;">
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                Processing JSON structure...
+                            </div>
+                            <div id="specError" class="error-message" style="display:none;"></div>
+                            <a id="specDownload" class="btn btn-success" style="display:none;" download>Download PDF Result</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Fonts Section -->
+        <div class="card mt-2 configuration-section">
+            <div class="card-body">
+                <h6>Document Configuration</h6>
+                <p class="small text-muted mb-2">If your specification requires regional character support (Arabic, API logs in Chinese, etc.), select the appropriate compiler font.</p>
+                <div class="form-inline">
+                    <label for="fontSelect" class="mr-3 font-weight-bold" style="font-size: 13px;">Output Font</label>
+                    <select class="custom-select w-auto" id="fontSelect">
+                        <option value="0">Standard (Default)</option>
+                        <option value="Cairo">Cairo (Arabic)</option>
+                        <option value="AnekBangla">AnekBangla (Bengali)</option>
+                        <option value="NotoSansHK">NotoSansHK (Chinese)</option>
+                        <option value="SourceHanSansHWSC">SourceHanSansHWSC (Chinese)</option>
+                        <option value="Poppins">Poppins (Devanagari)</option>
+                        <option value="NotoSansJP">NotoSansJP (Japanese)</option>
+                        <option value="NotoSansKR">NotoSansKR (Korean)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-5 mb-4 text-center text-muted">
+            <small>&copy; <span id="year"></span> Tata Consultancy Services Limited. BaNCS is a registered trademark of TCS. For internal authorized use only.</small>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        // ===== URL Form Logic =====
+        function onUrlSubmit(event) {
+            event.preventDefault();
+
+            var urlInput = document.getElementById('urlInput');
+            var urlError = document.getElementById('urlError');
+            var urlProgress = document.getElementById('urlProgress');
+            var urlDownload = document.getElementById('urlDownload');
+            var urlSubmitBtn = document.getElementById('urlSubmitBtn');
+            var openApi1Cb = document.getElementById('openApi1');
+
+            urlError.style.display = 'none';
+            urlError.textContent = '';
+            
+            if (urlInput.value === '') {
+                urlError.textContent = 'Url cannot be empty';
+                urlError.style.display = 'block';
+                return;
+            }
+
+            urlInput.disabled = true;
+            urlSubmitBtn.disabled = true;
+            openApi1Cb.disabled = true;
+
+            urlDownload.style.display = 'none';
+            urlError.style.display = 'none';
+            urlProgress.style.display = 'block';
+
+            var body = {
+                url: urlInput.value,
+                openApi: openApi1Cb.checked,
+                font: getFontName()
+            };
+
+            fetch('api/sw-generator/url', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json; charset=utf-8' },
+                body: JSON.stringify(body)
+            })
+            .then(function (response) { return response.json(); })
+            .then(function (result) {
+                if (result.error !== null) {
+                    urlError.textContent = getErrorMessage(result.error);
+                    urlError.style.display = 'block';
+                } else {
+                    urlDownload.href = 'api/sw-generator/document/' + result.id;
+                    urlDownload.style.display = 'block';
+                }
+                urlProgress.style.display = 'none';
+                urlInput.disabled = false;
+                urlSubmitBtn.disabled = false;
+                openApi1Cb.disabled = false;
+            })
+            .catch(function (error) {
+                console.log('oops', error);
+                urlError.textContent = 'Ooops... Something went wrong';
+                urlError.style.display = 'block';
+                urlProgress.style.display = 'none';
+                urlInput.disabled = false;
+                urlSubmitBtn.disabled = false;
+                openApi1Cb.disabled = false;
+            });
+        }
+
+        // ===== Spec Form Logic =====
+        function onSpecSubmit(event) {
+            event.preventDefault();
+
+            var specInput = document.getElementById('specInput');
+            var specError = document.getElementById('specError');
+            var specProgress = document.getElementById('specProgress');
+            var specDownload = document.getElementById('specDownload');
+            var specSubmitBtn = document.getElementById('specSubmitBtn');
+            var openApi2Cb = document.getElementById('openApi2');
+
+            specError.style.display = 'none';
+            specError.textContent = '';
+            
+            if (specInput.value === '') {
+                specError.textContent = 'Json cannot be empty';
+                specError.style.display = 'block';
+                return;
+            }
+
+            specInput.disabled = true;
+            specSubmitBtn.disabled = true;
+            openApi2Cb.disabled = true;
+
+            specDownload.style.display = 'none';
+            specError.style.display = 'none';
+            specProgress.style.display = 'block';
+
+            var body = {
+                text: specInput.value,
+                openApi: openApi2Cb.checked,
+                font: getFontName()
+            };
+
+            fetch('api/sw-generator/spec', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json; charset=utf-8' },
+                body: JSON.stringify(body)
+            })
+            .then(function (response) { return response.json(); })
+            .then(function (result) {
+                if (result.error !== null) {
+                    specError.textContent = getErrorMessage(result.error);
+                    specError.style.display = 'block';
+                } else {
+                    specDownload.href = 'api/sw-generator/document/' + result.id;
+                    specDownload.style.display = 'block';
+                }
+                specProgress.style.display = 'none';
+                specInput.disabled = false;
+                specSubmitBtn.disabled = false;
+                openApi2Cb.disabled = false;
+            })
+            .catch(function (error) {
+                console.log('oops', error);
+                specError.textContent = 'Ooops... Something went wrong';
+                specError.style.display = 'block';
+                specProgress.style.display = 'none';
+                specInput.disabled = false;
+                specSubmitBtn.disabled = false;
+                openApi2Cb.disabled = false;
+            });
+        }
+
+        // ===== Helper Functions =====
+        function getErrorMessage(errorCode) {
+            if (errorCode === 'WebException') {
+                return 'Unable to reach web site';
+            } else if (errorCode === 'GenerationError') {
+                return 'Unable to generate document';
+            } else {
+                return 'Internal server error';
+            }
+        }
+
+        function getFontName() {
+            var select = document.getElementById('fontSelect');
+            if (select.value === '0') {
+                return null;
+            }
+            return select.value;
+        }
+    </script>
+</body>
+</html>

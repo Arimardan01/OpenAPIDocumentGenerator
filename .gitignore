@@ -1,0 +1,42 @@
+# === Java / Maven ===
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# === IDE ===
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+*~
+
+# === Maven Wrapper ===
+!.mvn/wrapper/maven-wrapper.jar
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === SwDoc temp files ===
+swaggercli/temp/
+swaggercli/docs/
+temp_docs/
+replay_pid*.log
+
+# === Build artifacts ===
+apache-maven-*/
+maven.zip
+*.zip
+
+# === Test files ===
+test.json
